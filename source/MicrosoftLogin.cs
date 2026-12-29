@@ -25,7 +25,32 @@ public static class MicrosoftLogin
     static readonly object Gate = new();
     static int generation;
     static string FileName => Path.Combine(Core.Root, "microsoft.dpapi");
-    sealed record Session(string Client, string RefreshToken, Identity Player, DateTimeOffset ValidUntil);
+    sealed record Session(string Client, string RefreshToken, Identity Player, DateTimeOffset ValidUntil, DateTimeOffset Verified = default);
+
+    /// <summary>The ID Lin is registered under. It is public by design and stays empty until the registration exists.</summary>
+    const string BuiltIn = "";
+    /// <summary>How long a proven owner may play a local role before ownership is checked again.</summary>
+    static readonly TimeSpan Grace = TimeSpan.FromDays(14);
+    public static bool Ready => BuiltIn.Length > 0;
+    public static string Client => Ready ? BuiltIn : Core.Config.ClientId;
+
+    /// <summary>
+    /// Every start of the game passes here. Without an account that was shown to own Minecraft nothing starts.
+    /// </summary>
+    public static async Task<Identity> Owner(Job job, bool online)
+    {
+        Session? known;
+        lock (Gate)
+        {
+            try { known = Load(); }
+            catch (Exception ex) when (ex is IOException or CryptographicException or JsonException or UnauthorizedAccessException or InvalidDataException) { known = null; }
+        }
+        if (known is null) throw new InvalidOperationException("请先登录正版账号，再开始游戏。");
+        if (known.Client != Client) throw new InvalidOperationException("微软登录已失效，请重新登录。");
+        var age = DateTimeOffset.UtcNow - known.Verified;
+        if (!online && age > -TimeSpan.FromHours(1) && age < Grace) return known.Player;
+        return await Refresh(Client, job).ConfigureAwait(false);
+    }
 
     static Session? Load()
     {
@@ -154,7 +179,7 @@ public static class MicrosoftLogin
             var identity = new Identity(Required(profile, "name"), uuid.ToString("N"), token, "msa", xuid);
             int.TryParse(minecraft["expires_in"]?.ToString(), out var seconds);
             ct.ThrowIfCancellationRequested();
-            Save(new(clientId, refresh, identity, issued.AddSeconds(Math.Clamp(seconds, 0, 86400))), ticket);
+            Save(new(clientId, refresh, identity, issued.AddSeconds(Math.Clamp(seconds, 0, 86400)), issued), ticket);
             return identity;
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested && ticket == Volatile.Read(ref generation))

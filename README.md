@@ -96,12 +96,15 @@
 
 | 你可能关心的 | Lin 的做法 |
 | :-- | :-- |
+| 需要正版吗 | 需要。没有 Minecraft: Java Edition 的账号不能启动游戏 |
 | 会不会看到我的密码 | 不会。登录在微软自己的网页上完成 |
 | 申请了哪些权限 | 只有 `XboxLive.signin` 和 `offline_access`，用来登录你自己的 Minecraft 账号 |
 | 登录信息存在哪里 | 只在你的电脑上，由 Windows 按当前用户加密 |
 | 会不会上传数据 | Lin 没有自己的服务器，也不收集使用数据 |
 
-也可以建本地角色玩单机，它不能进入需要正版验证的服务器。请在拥有 Minecraft 的前提下使用。
+**开始游戏前必须先登录正版账号。** Lin 会用微软账号确认你拥有 Minecraft: Java Edition，确认之前任何方式都不能启动游戏，包括单机、服务器和桌面快捷方式。
+
+登录之后可以另建本地角色玩单机。它每 14 天会重新确认一次账号，退出登录后就不能再用，也不能进入需要正版验证的服务器。
 
 <br>
 
@@ -179,7 +182,7 @@
 
 ### Why Lin needs Microsoft sign-in
 
-Players sign in with their own Microsoft account to play the copy of Minecraft: Java Edition they own.
+**The game cannot be started without signing in.** Players use their own Microsoft account, and Lin confirms that it owns Minecraft: Java Edition before any gameplay, including single-player, servers and desktop shortcuts. Lin has no option to skip this check.
 
 - Sign-in happens on Microsoft's own page in the system browser, using the authorization code flow with PKCE. Lin never sees the password.
 - Lin requests `XboxLive.signin` and `offline_access`, and uses the tokens only to load the player's own Minecraft profile and start the game.
@@ -187,7 +190,7 @@ Players sign in with their own Microsoft account to play the copy of Minecraft: 
 
 The full sign-in code is available for review in [`source/MicrosoftLogin.cs`](source/MicrosoftLogin.cs).
 
-Local profiles are available for single-player and cannot join servers that verify accounts. Players are expected to own the game.
+Once an owner has signed in, local profiles can be used for single-player. Ownership is checked again every 14 days, local profiles stop working after signing out, and they cannot join servers that verify accounts.
 
 ### Status
 
