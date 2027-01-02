@@ -130,7 +130,7 @@
 <details>
 <summary><b>在哪里下载？</b></summary>
 <br>
-目前能下载的是 4.2 版，在 <a href="../../releases/latest">Releases</a> 里下载压缩包，解压后双击 <code>Lin启动器.exe</code>。之后有新版，Lin 会自己更新。
+目前能下载的是 4.3 版，在 <a href="../../releases/latest">Releases</a> 里下载压缩包，解压后双击 <code>Lin启动器.exe</code>。之后有新版，Lin 会自己更新。
 </details>
 
 <details>
@@ -194,7 +194,7 @@ Once an owner has signed in, local profiles can be used for single-player. Owner
 
 ### Status
 
-Version 4.2 is available from [Releases](../../releases/latest). Unzip it and run `Lin启动器.exe`; later versions install themselves. Questions are welcome in [Issues](../../issues).
+Version 4.3 is available from [Releases](../../releases/latest). Unzip it and run `Lin启动器.exe`; later versions install themselves. Questions are welcome in [Issues](../../issues).
 
 **Requirements:** Windows 10 (2004 or later) or Windows 11, 64-bit, with the Microsoft Edge WebView2 Runtime.
 
